@@ -2,6 +2,7 @@ from sqlalchemy import select, update
 from models import Meats, History, Lot, User
 from connect_database import Base, engine, SessionLocal
 from reports import pdf_generate
+from security import generate_hash, verify_hash, create_access_token
 
 def create_data():
     meats_list = [
@@ -52,6 +53,17 @@ def create_data():
             for meat, usage, rest in meats_list:
                 session.add(Meats(name=meat, usage_kg=usage, rest_kg=rest))
             session.commit()
+
+def create_user(data):
+    with SessionLocal() as session:
+        name = data.name
+        result = session.scalars(select(User).where(User.username == name)).first()
+        if result: raise ValueError("Usuário ja existe")
+        password_hash = generate_hash(data.password)
+        new_user = User(username=name, hash_pass=password_hash, role=None)
+        session.add(new_user)
+        session.commit()
+        return {'created': True, 'user': name}
 
 def get_data():
     with SessionLocal() as session:
@@ -141,6 +153,8 @@ def reverse():
             session.commit()
             return {'name': last.name, 'value': last.value}
         raise ValueError('Nenhum item no historico')
+
+
 
             
 

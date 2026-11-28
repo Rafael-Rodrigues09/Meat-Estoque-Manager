@@ -2,8 +2,8 @@ import os
 from fastapi import FastAPI, HTTPException, Header, Depends, Request
 from fastapi.responses import JSONResponse, FileResponse
 from dotenv import load_dotenv
-from services import create_data, add_usage, add_rest, reset, get_data, reverse, get_history, add_lot, get_lot
-from schemas import ModeloRegistro, ModeloLot
+from services import create_data, add_usage, add_rest, reset, get_data, reverse, get_history, add_lot, get_lot, create_user
+from schemas import ModeloRegistro, ModeloLot, ModeloUser
 from datetime import date
 
 load_dotenv()
@@ -52,10 +52,13 @@ def rote_reset(verify = Depends(api_door)):
     file = reset()
     return FileResponse(path=file, filename=f'Backup{date.today()}.pdf', media_type='application/pdf')
 
-
 @app.post('/reverse')
 def reverse_value(verify = Depends(api_door)):
     return reverse()
+
+@app.post('/register')
+def register(data: ModeloUser, verify = Depends(api_door)):
+    return create_user(data)
 
 
 
