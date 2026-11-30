@@ -56,7 +56,7 @@ def screen_add_meats():
         st.write('Nenhuma carne adicionada')
 
     meat_name = st.selectbox('Selecione a carne:', list(data.keys()), key='select_meat')
-    value = st.number_input('Quatidade usada(kg):', min_value= 0.0, step= 0.01, format='%.3f')
+    value = st.number_input('Quatidade usada(kg):', min_value= 0.0, step= 0.01, format='%.3f', max_value=9999999.999)
     colb1, colb2, colb3, colb4, colb5 = st.columns(5)
 
     with colb1:
@@ -158,7 +158,7 @@ def screen_storage():
         st.dataframe(df)
     st.title('Adicionar produtos ao estoque')
     selected_product = st.selectbox('Escolha o produto', [product for product in products], key='selected_product')
-    value = st.number_input('Quantidade (KG, QTD)', format='%.3f')
+    value = st.number_input('Quantidade (KG, QTD)', format='%.3f', max_value=9999999.999)
     column_date, column_warning = st.columns(2, vertical_alignment="bottom")
     with column_date: expiration_date = st.date_input('Digite a data de validade(ano/mês/dia)')
     if expiration_date < date.today(): 
