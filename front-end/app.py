@@ -159,7 +159,10 @@ def screen_storage():
     st.title('Adicionar produtos ao estoque')
     selected_product = st.selectbox('Escolha o produto', [product for product in products], key='selected_product')
     value = st.number_input('Quantidade (KG, QTD)', format='%.3f')
-    expiration_date = st.date_input('Digite a data de validade(ano/mês/dia)')
+    column_date, column_warning = st.columns(2, vertical_alignment="bottom")
+    with column_date: expiration_date = st.date_input('Digite a data de validade(ano/mês/dia)')
+    if expiration_date < date.today(): 
+        with column_warning: st.warning('Data vencida')
     col1, col2 = st.columns(2)
     with col1:
         if st.button('Adicionar'): 
@@ -175,7 +178,7 @@ def screen_storage():
             else:
                 st.warning('Digite um valor valido')
     with col2:
-        if st.button('voltar'): 
+        if st.button('Voltar'): 
             st.session_state['logged'] = False 
             st.rerun()
 if st.session_state['screen'] == 'add_tab':
