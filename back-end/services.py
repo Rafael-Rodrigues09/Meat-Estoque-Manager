@@ -66,7 +66,10 @@ def create_user(username, password):
 
 def authenticate_user(username, password):
     with SessionLocal() as session:
-        
+        user = session.scalars(select(User).where(User.username == username)).first()
+        if not user or not verify_hash(password, user.hash_pass): raise ValueError("Usuário ou senha incorretos")
+        token = create_access_token({"sub": user.username, "role": user.role})
+        return {"access_token": token, "token_type": "bearer"}
 def get_data():
     with SessionLocal() as session:
         results = session.scalars(select(Meats)).all()      

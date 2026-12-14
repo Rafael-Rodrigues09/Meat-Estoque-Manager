@@ -3,7 +3,7 @@ from fastapi import FastAPI, HTTPException, Header, Depends, Request
 from fastapi.responses import JSONResponse, FileResponse
 from dotenv import load_dotenv
 from services import create_data, add_usage, add_rest, reset, get_data, reverse, get_history, add_lot, get_lot, create_user, authenticate_user
-from schemas import ModeloRegistro, ModeloLot, ModeloUser
+from schemas import ModeloRegistro, ModeloLot, UserLogin, UserRegister
 from datetime import date
 
 load_dotenv()
@@ -57,11 +57,11 @@ def reverse_value(verify = Depends(api_door)):
     return reverse()
 
 @app.post('/register')
-def register(data: ModeloUser, verify = Depends(api_door)):
+def register(data: UserRegister, verify = Depends(api_door)):
     return create_user(data.username, data.password)
 
 @app.post('/login')
-def login(data: ModeloUser, verify = Depends(api_door)):
+def login(data: UserLogin, verify = Depends(api_door)):
     return authenticate_user(data.username, data.password)
 
 

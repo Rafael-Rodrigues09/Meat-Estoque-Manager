@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
 
 load_dotenv()
-JWT_KEY = os.getenv("JWT_KEY")
+JWT_KEY = os.getenv("JWT_SECRET_KEY")
 if not JWT_KEY: raise RuntimeError("JWT_KEY invalida")
 
 ALGORITHM = "HS256"

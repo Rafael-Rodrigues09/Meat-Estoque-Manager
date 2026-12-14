@@ -11,10 +11,14 @@ class ModeloLot(BaseModel):
     value: Decimal = Field(gt=0)
     expiration_date: date
 
-class ModeloUser(BaseModel):
+class UserRegister(BaseModel):
+    username: str 
+    password: str = Field(min_length=8)
+
+class UserLogin(BaseModel):
     username: str
     password: str
 
 class TokenResponse(BaseModel):
-    acess_token: str
+    access_token: str
     token_type: str = "bearer"
