@@ -28,3 +28,11 @@ def create_access_token(data):
     to_encode["exp"] = expiration_date
     return jwt.encode(to_encode, JWT_KEY, algorithm=ALGORITHM)
 
+def verify_access_token(token):
+    try:
+        payload = jwt.decode(token, JWT_KEY, algorithms=[ALGORITHM])
+        if not payload.get("sub") or not payload.get("exp"):
+            raise jwt.InvalidTokenError("Token inválido")
+        return payload
+    except jwt.ExpiredSignatureError: raise jwt.ExpiredSignatureError("Token expirado")
+    except jwt.InvalidTokenError: raise jwt.InvalidTokenError("Token inválido")

@@ -54,17 +54,19 @@ def create_data():
                 session.add(Meats(name=meat, usage_kg=usage, rest_kg=rest))
             session.commit()
 
-def create_user(data):
+def create_user(username, password):
     with SessionLocal() as session:
-        name = data.name
-        result = session.scalars(select(User).where(User.username == name)).first()
+        result = session.scalars(select(User).where(User.username == username)).first()
         if result: raise ValueError("Usuário ja existe")
-        password_hash = generate_hash(data.password)
-        new_user = User(username=name, hash_pass=password_hash, role=None)
+        password_hash = generate_hash(password)
+        new_user = User(username=username, hash_pass=password_hash, role="operator")
         session.add(new_user)
         session.commit()
-        return {'created': True, 'user': name}
+        return {'created': True, 'user': username}
 
+def authenticate_user(username, password):
+    with SessionLocal() as session:
+        
 def get_data():
     with SessionLocal() as session:
         results = session.scalars(select(Meats)).all()      

@@ -5,8 +5,8 @@ from datetime import datetime, timezone
 class User(Base):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
-    username = Column(String(40), unique=True)
-    hash_pass = Column(String(255))
+    username = Column(String(40), unique=True, nullable=False)
+    hash_pass = Column(String(255), nullable=False)
     role = Column(String(20))    
 class Meats(Base):
     __tablename__ = 'meats'

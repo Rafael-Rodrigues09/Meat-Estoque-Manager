@@ -12,5 +12,9 @@ class ModeloLot(BaseModel):
     expiration_date: date
 
 class ModeloUser(BaseModel):
-    name: str
+    username: str
     password: str
+
+class TokenResponse(BaseModel):
+    acess_token: str
+    token_type: str = "bearer"
