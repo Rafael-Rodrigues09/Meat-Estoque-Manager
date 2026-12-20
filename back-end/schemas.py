@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field
 from datetime import date
 from decimal import Decimal
+from typing import Literal
 
 class ModeloRegistro(BaseModel):
     name: str
@@ -22,3 +23,10 @@ class UserLogin(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+class UserResponse(BaseModel):
+    username: str
+    role: str
+
+class UserRoleUpdate(BaseModel):
+    role: Literal["operator", "storage", "admin"]

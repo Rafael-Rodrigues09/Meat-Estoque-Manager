@@ -59,7 +59,7 @@ def create_user(username, password):
         result = session.scalars(select(User).where(User.username == username)).first()
         if result: raise ValueError("Usuário ja existe")
         password_hash = generate_hash(password)
-        new_user = User(username=username, hash_pass=password_hash, role="operator")
+        new_user = User(username=username, hash_pass=password_hash, role="pending")
         session.add(new_user)
         session.commit()
         return {'created': True, 'user': username}
@@ -70,6 +70,18 @@ def authenticate_user(username, password):
         if not user or not verify_hash(password, user.hash_pass): raise ValueError("Usuário ou senha incorretos")
         token = create_access_token({"sub": user.username, "role": user.role})
         return {"access_token": token, "token_type": "bearer"}
+
+def get_users():
+    with SessionLocal() as session:
+        results = session.scalars(select(User).order_by(User.id.desc())).all()
+        return {{"username": result.username, "role": result.role} for result in results}
+
+def update_user_role(username, new_role):
+    with SessionLocal() as session:
+        user = session.scalars(select(User).where(User.username == username)).first()
+        if not user: raise ValueError("Usuário não encontrado")
+        user.role = new_role
+        session.commit()
 def get_data():
     with SessionLocal() as session:
         results = session.scalars(select(Meats)).all()      
